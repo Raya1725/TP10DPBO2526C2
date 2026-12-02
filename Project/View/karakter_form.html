@@ -1,0 +1,13 @@
+<h2>{{form_title}}</h2>
+<form action="{{form_action}}" method="POST">
+    <div>
+        <label for="nama_karakter">Nama Karakter:</label>
+        <input id="nama_karakter" type="text" name="nama_karakter" value="{{nama_karakter}}" required>
+    </div>
+    <div>
+        <label for="Kapasitas_inventori">Kapasitas Inventori:</label>
+        <input id="Kapasitas_inventori" type="number" name="Kapasitas_inventori" value="{{Kapasitas_inventori}}" min="0"
+            required>
+    </div>
+    <button type="submit">Simpan</button>
+</form>

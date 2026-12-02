@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{page_title}}</title>
+    <style>
+        :root {
+            --bg: #fffbf5;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-soft: #eff6ff;
+            --mint: #10b981;
+            --mint-dark: #059669;
+            --amber-soft: #fef3c7;
+            --amber-text: #b45309;
+            --coral-soft: #fee2e2;
+            --coral-text: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 20px 80px;
+            font-family: 'Nunito', 'Quicksand', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(#fcd34d 1.2px, transparent 1.2px),
+                linear-gradient(180deg, #e0f2fe 0%, #fffbf5 52%, #fef9c3 100%);
+            background-size: 26px 26px, 100% 100%;
+            color: var(--text);
+            line-height: 1.5;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-art {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-blob {
+            position: absolute;
+            border-radius: 999px;
+            opacity: 0.55;
+        }
+
+        .blob-1 {
+            width: 320px;
+            height: 320px;
+            background: #bae6fd;
+            top: -110px;
+            left: -90px;
+        }
+
+        .blob-2 {
+            width: 260px;
+            height: 260px;
+            background: #fde68a;
+            top: 40px;
+            right: -80px;
+        }
+
+        .blob-3 {
+            width: 220px;
+            height: 220px;
+            background: #a7f3d0;
+            bottom: 90px;
+            left: -70px;
+        }
+
+        .bg-scene {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            padding: 12px 20px;
+            margin-bottom: 28px;
+            box-shadow: 0 6px 20px rgba(30, 41, 59, 0.05);
+        }
+
+        .brand {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            padding: 8px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.92rem;
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        nav a:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 28px rgba(30, 41, 59, 0.06);
+        }
+
+        h2 {
+            margin: 0 0 18px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 3px 0 var(--primary-dark);
+            margin-bottom: 18px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 var(--primary-dark);
+        }
+
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--primary-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--surface);
+        }
+
+        th,
+        td {
+            padding: 13px 16px;
+            text-align: left;
+            border-bottom: 1.5px solid var(--border);
+        }
+
+        th {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .action-link {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.82rem;
+            margin-right: 6px;
+            transition: transform 0.12s ease;
+        }
+
+        .action-link:hover {
+            transform: translateY(-1px);
+        }
+
+        .action-edit {
+            background: var(--amber-soft);
+            color: var(--amber-text);
+        }
+
+        .action-delete {
+            background: var(--coral-soft);
+            color: var(--coral-text);
+        }
+
+        form {
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text);
+            background: #f8fafc;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        button[type="submit"] {
+            align-self: flex-start;
+            margin-top: 4px;
+            padding: 11px 24px;
+            border: none;
+            border-radius: 12px;
+            background: var(--mint);
+            color: #ffffff;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--mint-dark);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 var(--mint-dark);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--mint-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-art" aria-hidden="true">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+        <svg class="bg-scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"
+            xmlns="http://www.w3.org/2000/svg">
+            <!-- clouds -->
+            <g fill="#ffffff" opacity="0.85">
+                <path
+                    d="M160 150c0-18 15-32 33-32 4-19 21-33 41-33 23 0 42 18 42 41 14 2 24 14 24 28 0 16-13 28-29 28H188c-16 0-28-14-28-32z" />
+                <path
+                    d="M1130 190c0-15 12-27 27-27 4-16 18-28 35-28 19 0 35 15 35 34 12 2 21 12 21 24 0 13-11 24-25 24h-69c-13 0-24-12-24-27z" />
+            </g>
+
+            <!-- playful sparkles -->
+            <g fill="#f59e0b" opacity="0.55">
+                <path d="M1050 95l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" />
+                <path d="M350 110l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" />
+                <circle cx="1320" cy="340" r="7" fill="#3b82f6" />
+                <circle cx="95" cy="420" r="8" fill="#10b981" />
+            </g>
+
+            <!-- rolling hills -->
+            <path d="M0 780 Q 340 690 720 760 T 1440 735 L 1440 900 L 0 900 Z" fill="#d1fae5" opacity="0.8" />
+            <path d="M0 820 Q 420 755 860 815 T 1440 790 L 1440 900 L 0 900 Z" fill="#a7f3d0" opacity="0.85" />
+
+            <!-- road -->
+            <path d="M0 845 Q 480 810 960 845 T 1440 830 L 1440 900 L 0 900 Z" fill="#cbd5e1" opacity="0.75" />
+            <path d="M30 872 Q 480 842 960 872 T 1410 860" fill="none" stroke="#ffffff" stroke-width="5"
+                stroke-dasharray="22 18" stroke-linecap="round" opacity="0.85" />
+
+            <!-- cute flat car -->
+            <g transform="translate(130, 775) rotate(-3)">
+                <rect x="0" y="24" width="116" height="36" rx="14" fill="#3b82f6" />
+                <path d="M22 24 L38 4 H80 L98 24 Z" fill="#60a5fa" />
+                <rect x="42" y="9" width="32" height="12" rx="4" fill="#eff6ff" />
+                <circle cx="28" cy="60" r="13" fill="#1e293b" />
+                <circle cx="28" cy="60" r="5" fill="#e2e8f0" />
+                <circle cx="88" cy="60" r="13" fill="#1e293b" />
+                <circle cx="88" cy="60" r="5" fill="#e2e8f0" />
+                <circle cx="110" cy="38" r="5" fill="#fde047" />
+            </g>
+
+            <!-- cute flat mini van / bus -->
+            <g transform="translate(1180, 760) rotate(2)">
+                <rect x="0" y="8" width="124" height="54" rx="16" fill="#f59e0b" />
+                <rect x="14" y="18" width="26" height="18" rx="5" fill="#fef3c7" />
+                <rect x="48" y="18" width="26" height="18" rx="5" fill="#fef3c7" />
+                <rect x="82" y="18" width="28" height="18" rx="5" fill="#fef3c7" />
+                <circle cx="30" cy="62" r="13" fill="#1e293b" />
+                <circle cx="30" cy="62" r="5" fill="#e2e8f0" />
+                <circle cx="94" cy="62" r="13" fill="#1e293b" />
+                <circle cx="94" cy="62" r="5" fill="#e2e8f0" />
+            </g>
+        </svg>
+    </div>
+
+    <div class="container">
+        <nav>
+            <span class="brand">RPG GAME</span>
+            <div class="nav-links">
+                <a href="index.php?entity=player">player</a>
+                <a href="index.php?entity=karakter">karakter</a>
+                <a href="index.php?entity=item">item</a>
+                <a href="index.php?entity=inventaris">inventaris</a>
+                <a href="index.php?entity=inventaris_item">inventaris item</a>
+            </div>
+        </nav>
+
+        <main class="card">
+            {{content}}
+        </main>
+    </div>
+</body>
+
+</html>

@@ -1,6 +1,6 @@
 <?php
 
-class inventaris_itemViewModel
+class InventarisItemViewModel
 {
 
     public function __construct(private inventarisItemTable $model)

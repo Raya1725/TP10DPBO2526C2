@@ -49,7 +49,7 @@ class PlayerViewModel
             '{{form_title}}' => $this->escape($formTitle),
             '{{form_action}}' => $this->escape($formAction),
             '{{nama_player}}' => $namaPlayer,
-            '{{tarif_harian}}' => $idKarakter,
+            '{{id_karakter}}' => $idKarakter,
         ]);
     }
 

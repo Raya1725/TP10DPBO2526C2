@@ -44,24 +44,24 @@ class ItemViewModel
             ? 'index.php?entity=item&action=update&id=' . $item['id']
             : 'index.php?entity=item&action=save';
         $namaItem = $isEdit ? $this->escape((string) $item['nama_item']) : '';
-        $kapasitasInventori = $isEdit ? $this->escape((string) $item['kapasitas_inventory']) : '';
+        $deskripsi = $isEdit ? $this->escape((string) $item['deskripsi']) : '';
 
         return $this->renderView($viewPath, $formTitle, [
             '{{form_title}}' => $this->escape($formTitle),
             '{{form_action}}' => $this->escape($formAction),
             '{{nama_item}}' => $namaItem,
-            '{{kapasitas_inventori}}' => $kapasitasInventori,
+            '{{deskripsi}}' => $deskripsi,
         ]);
     }
 
-    public function additem(string $id, string $nama_item, int $kapasitas_inventori): bool
+    public function additem(string $id, string $nama_item, string $deskripsi): bool
     {
-        return $this->model->create($id, $nama_item, $kapasitas_inventori);
+        return $this->model->create($id, $nama_item, $deskripsi);
     }
 
-    public function updateitem(string $id, string $nama_item, int $kapasitas_inventori): bool
+    public function updateitem(string $id, string $nama_item, string $deskripsi): bool
     {
-        return $this->model->update($id, $nama_item, $kapasitas_inventori);
+        return $this->model->update($id, $nama_item, $deskripsi);
     }
 
     public function deleteitem(string $id): bool
