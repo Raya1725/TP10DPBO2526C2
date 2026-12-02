@@ -21,7 +21,7 @@ class InventarisItemViewModel
                 <td>{$id_item}</td>
                 <td>
                     <a class=\"action-link action-edit\" href=\"index.php?entity=inventaris_item&action=edit&id={$id}\">edit</a>
-                    <a class=\"action-link action-delete\" href=\"index.php?entity=inventaris_item&action=delete&id={$id}\" onclick=\"return confirm('yakin mau hapus inventaris_item ini?');\>hapus</a>
+                    <a class=\"action-link action-delete\" href=\"index.php?entity=inventaris_item&action=delete&id={$id}\" onclick=\"return confirm('yakin mau hapus inventaris_item ini?');\">hapus</a>
                 </td>
             </tr>";
         }
@@ -34,7 +34,7 @@ class InventarisItemViewModel
         ]);
     }
 
-    public function renderForm(string $viewPath, ?int $id = null): string
+    public function renderForm(string $viewPath, ?string $id = null): string
     {
         $inventaris_item = $id !== null ? $this->model->getById($id) : null;
         $isEdit = $inventaris_item !== null;
@@ -54,9 +54,9 @@ class InventarisItemViewModel
         ]);
     }
 
-    public function addinventaris_item(string $id, string $id_inventaris, string $id_item): bool
+    public function addinventaris_item(string $id_inventaris, string $id_item): bool
     {
-        return $this->model->create($id, $id_inventaris, $id_item);
+        return $this->model->create($id_inventaris, $id_item);
     }
 
     public function updateinventaris_item(string $id, string $id_inventaris, $id_item): bool

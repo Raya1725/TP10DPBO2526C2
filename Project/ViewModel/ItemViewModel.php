@@ -21,7 +21,7 @@ class ItemViewModel
                 <td>{$deskripsi}</td>
                 <td>
                     <a class=\"action-link action-edit\" href=\"index.php?entity=item&action=edit&id={$id}\">edit</a>
-                    <a class=\"action-link action-delete\" href=\"index.php?entity=item&action=delete&id={$id}\" onclick=\"return confirm('yakin mau hapus item ini?');\>hapus</a>
+                    <a class=\"action-link action-delete\" href=\"index.php?entity=item&action=delete&id={$id}\" onclick=\"return confirm('yakin mau hapus item ini?');\">hapus</a>
                 </td>
             </tr>";
         }
@@ -34,7 +34,7 @@ class ItemViewModel
         ]);
     }
 
-    public function renderForm(string $viewPath, ?int $id = null): string
+    public function renderForm(string $viewPath, ?string $id = null): string
     {
         $item = $id !== null ? $this->model->getById($id) : null;
         $isEdit = $item !== null;
@@ -45,12 +45,14 @@ class ItemViewModel
             : 'index.php?entity=item&action=save';
         $namaItem = $isEdit ? $this->escape((string) $item['nama_item']) : '';
         $deskripsi = $isEdit ? $this->escape((string) $item['deskripsi']) : '';
+        $idNew = $isEdit ? $this->escape((string) $item['id']) : '';
 
         return $this->renderView($viewPath, $formTitle, [
             '{{form_title}}' => $this->escape($formTitle),
             '{{form_action}}' => $this->escape($formAction),
             '{{nama_item}}' => $namaItem,
             '{{deskripsi}}' => $deskripsi,
+            '{{id}}' => $idNew,
         ]);
     }
 

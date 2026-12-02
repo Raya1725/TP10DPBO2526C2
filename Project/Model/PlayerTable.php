@@ -12,7 +12,7 @@ class PlayerTable
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function getById(int $id): ?array
+    public function getById(string $id): ?array
     {
         $stmt = $this->db->prepare('SELECT * FROM player WHERE id = :id');
         $stmt->execute([':id' => $id]);
@@ -21,7 +21,7 @@ class PlayerTable
         return $row !== false ? $row : null;
     }
 
-    public function create(string $id, int $nama_player, string $id_karakter): bool
+    public function create(string $id, string $nama_player, string $id_karakter): bool
     {
         $stmt = $this->db->prepare('INSERT INTO player (id, nama_player, id_karakter) VALUES (:id, :nama_player, :id_karakter)');
         return $stmt->execute([
@@ -31,9 +31,9 @@ class PlayerTable
         ]);
     }
 
-    public function update(int $id, string $nama_player, string $id_karakter): bool
+    public function update(string $id, string $nama_player, string $id_karakter): bool
     {
-        $stmt = $this->db->prepare('UPDATE player SET nama_player = :nama_player, string id_karakter = :id_karakter WHERE id = :id');
+        $stmt = $this->db->prepare('UPDATE player SET nama_player = :nama_player, id_karakter = :id_karakter WHERE id = :id');
         return $stmt->execute([
             ':id' => $id,
             ':nama_player' => $nama_player,
@@ -41,7 +41,7 @@ class PlayerTable
         ]);
     }
 
-    public function delete(int $id): bool
+    public function delete(string $id): bool
     {
         $stmt = $this->db->prepare('DELETE FROM player WHERE id = :id');
         return $stmt->execute([':id' => $id]);

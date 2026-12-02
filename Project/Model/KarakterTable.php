@@ -21,22 +21,22 @@ class KarakterTable
         return $row !== false ? $row : null;
     }
 
-    public function create(string $id, string $nama_karakter, int $kapasitas): bool
+    public function create(string $id, string $nama_karakter, int $kapasitas_inventori): bool
     {
-        $stmt = $this->db->prepare("INSERT INTO karakter (id, nama_karakter, kapasitas) VALUES (:id, :nama_karakter, :kapasitas)");
+        $stmt = $this->db->prepare("INSERT INTO karakter (id, nama_karakter, kapasitas_inventori) VALUES (:id, :nama_karakter, :kapasitas_inventori)");
         return $stmt->execute([
             ':id' => $id,
             ':nama_karakter' => $nama_karakter,
-            ':kapasitas' => $kapasitas,
+            ':kapasitas_inventori' => $kapasitas_inventori,
         ]);
     }
 
-    public function update(string $id, string $nama_karakter, int $kapasitas): bool
+    public function update(string $id, string $nama_karakter, int $kapasitas_inventori): bool
     {
-        $stmt = $this->db->prepare("UPDATE karakter SET nama_karakter = :nama_karakter, kapasitas = :kapasitas WHERE id = :id");
+        $stmt = $this->db->prepare("UPDATE karakter SET nama_karakter = :nama_karakter, kapasitas_inventori = :kapasitas_inventori WHERE id = :id");
         return $stmt->execute([
             ':nama_karakter' => $nama_karakter,
-            ':kapasitas' => $kapasitas,
+            ':kapasitas_inventori' => $kapasitas_inventori,
             ':id' => $id,
         ]);
     }

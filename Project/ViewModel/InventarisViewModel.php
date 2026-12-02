@@ -19,7 +19,7 @@ class inventarisViewModel
                 <td>{$id_player}</td>
                 <td>
                     <a class=\"action-link action-edit\" href=\"index.php?entity=inventaris&action=edit&id={$id}\">edit</a>
-                    <a class=\"action-link action-delete\" href=\"index.php?entity=inventaris&action=delete&id={$id}\" onclick=\"return confirm('yakin mau hapus inventaris ini?');\>hapus</a>
+                    <a class=\"action-link action-delete\" href=\"index.php?entity=inventaris&action=delete&id={$id}\" onclick=\"return confirm('yakin mau hapus inventaris ini?');\">hapus</a>
                 </td>
             </tr>";
         }
@@ -32,7 +32,7 @@ class inventarisViewModel
         ]);
     }
 
-    public function renderForm(string $viewPath, ?int $id = null): string
+    public function renderForm(string $viewPath, ?string $id = null): string
     {
         $inventaris = $id !== null ? $this->model->getById($id) : null;
         $isEdit = $inventaris !== null;
@@ -42,11 +42,13 @@ class inventarisViewModel
             ? 'index.php?entity=inventaris&action=update&id=' . $inventaris['id']
             : 'index.php?entity=inventaris&action=save';
         $id_player = $isEdit ? $this->escape((string) $inventaris['id_player']) : '';
+        $idNew = $isEdit ? $this->escape((string) $inventaris['id']) : '';
 
         return $this->renderView($viewPath, $formTitle, [
             '{{form_title}}' => $this->escape($formTitle),
             '{{form_action}}' => $this->escape($formAction),
-            '{{nama_inventaris}}' => $id_player,
+            '{{id_player}}' => $id_player,
+            '{{id}}' => $idNew,
         ]);
     }
 

@@ -20,7 +20,7 @@ class KarakterViewModel
                 <td>{$kapasitas_inventori}</td>
                 <td>
                     <a class=\"action-link action-edit\" href=\"index.php?entity=karakter&action=edit&id={$id}\">edit</a>
-                    <a class=\"action-link action-delete\" href=\"index.php?entity=karakter&action=delete&id={$id}\" onclick=\"return confirm('yakin mau hapus player ini?');\>hapus</a>
+                    <a class=\"action-link action-delete\" href=\"index.php?entity=karakter&action=delete&id={$id}\" onclick=\"return confirm('yakin mau hapus player ini?');\">hapus</a>
                 </td>
             </tr>";
         }
@@ -33,7 +33,7 @@ class KarakterViewModel
         ]);
     }
 
-    public function renderForm(string $viewPath, ?int $id = null): string
+    public function renderForm(string $viewPath, ?string $id = null): string
     {
         $karakter = $id !== null ? $this->model->getById($id) : null;
         $isEdit = $karakter !== null;
@@ -44,12 +44,14 @@ class KarakterViewModel
             : 'index.php?entity=karakter&action=save';
         $namaKarakter = $isEdit ? $this->escape((string) $karakter['nama_karakter']) : '';
         $kapasitasInventori = $isEdit ? $this->escape((string) $karakter['kapasitas_inventori']) : '';
+        $idNew = $isEdit ? $this->escape((string) $karakter['id']) : '';
 
         return $this->renderView($viewPath, $formTitle, [
             '{{form_title}}' => $this->escape($formTitle),
             '{{form_action}}' => $this->escape($formAction),
             '{{nama_karakter}}' => $namaKarakter,
             '{{kapasitas_inventori}}' => $kapasitasInventori,
+            '{{id}}' => $idNew,
         ]);
     }
 

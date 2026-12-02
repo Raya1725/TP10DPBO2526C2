@@ -22,11 +22,10 @@ class InventarisItemTable
         return $row !== false ? $row : null;
     }
 
-    public function create(string $id, string $id_inventaris, string $id_item): bool
+    public function create(string $id_inventaris, string $id_item): bool
     {
-        $stmt = $this->db->prepare("INSERT INTO inventaris_item (id, id_inventaris, id_item) VALUES (id, :id_inventaris, :id_item)");
+        $stmt = $this->db->prepare("INSERT INTO inventaris_item (id_inventaris, id_item) VALUES (:id_inventaris, :id_item)");
         return $stmt->execute([
-            ':id' => $id,
             ':id_inventaris' => $id_inventaris,
             ':id_item' => $id_item,
         ]);
