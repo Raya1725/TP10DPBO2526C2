@@ -4,23 +4,23 @@
 require_once __DIR__ . '/config/database.php';
 
 // Models
-require_once __DIR__ . '/Model/Inventaris.php';
-require_once __DIR__ . '/Model/InventarisTable.php';
-require_once __DIR__ . '/Model/InventarisItem.php';
-require_once __DIR__ . '/Model/InventarisItemTable.php';
-require_once __DIR__ . '/Model/Item.php';
-require_once __DIR__ . '/Model/ItemTable.php';
-require_once __DIR__ . '/Model/Karakter.php';
-require_once __DIR__ . '/Model/KarakterTable.php';
-require_once __DIR__ . '/Model/Player.php';
-require_once __DIR__ . '/Model/PlayerTable.php';
+require_once __DIR__ . '/Models/Inventaris.php';
+require_once __DIR__ . '/Models/InventarisTable.php';
+require_once __DIR__ . '/Models/InventarisItem.php';
+require_once __DIR__ . '/Models/InventarisItemTable.php';
+require_once __DIR__ . '/Models/Item.php';
+require_once __DIR__ . '/Models/ItemTable.php';
+require_once __DIR__ . '/Models/Karakter.php';
+require_once __DIR__ . '/Models/KarakterTable.php';
+require_once __DIR__ . '/Models/Player.php';
+require_once __DIR__ . '/Models/PlayerTable.php';
 
 // ViewModels
-require_once __DIR__ . '/ViewModel/InventarisViewModel.php';
-require_once __DIR__ . '/ViewModel/InventarisItemViewModel.php';
-require_once __DIR__ . '/ViewModel/ItemViewModel.php';
-require_once __DIR__ . '/ViewModel/KarakterViewModel.php';
-require_once __DIR__ . '/ViewModel/PlayerViewModel.php';
+require_once __DIR__ . '/ViewModels/InventarisViewModel.php';
+require_once __DIR__ . '/ViewModels/InventarisItemViewModel.php';
+require_once __DIR__ . '/ViewModels/ItemViewModel.php';
+require_once __DIR__ . '/ViewModels/KarakterViewModel.php';
+require_once __DIR__ . '/ViewModels/PlayerViewModel.php';
 
 $entity = $_GET['entity'] ?? 'player';
 $action = $_GET['action'] ?? 'list';
@@ -32,14 +32,14 @@ if ($entity === 'player') {
 
     switch ($action) {
         case 'list':
-            echo $vm->renderList(__DIR__ . '/View/player_list.html');
+            echo $vm->renderList(__DIR__ . '/Views/player_list.html');
             break;
         case 'add':
-            echo $vm->renderForm(__DIR__ . '/View/player_form.html');
+            echo $vm->renderForm(__DIR__ . '/Views/player_form.html');
             break;
         case 'edit':
             $id = $_GET['id'] ?? '';
-            echo $vm->renderForm(__DIR__ . '/View/player_form.html', $id);
+            echo $vm->renderForm(__DIR__ . '/Views/player_form.html', $id);
             break;
         case 'save':
             $id = trim((string) ($_POST['id'] ?? ''));
@@ -70,14 +70,14 @@ if ($entity === 'player') {
 
     switch ($action) {
         case 'list':
-            echo $vm->renderList(__DIR__ . '/View/item_list.html');
+            echo $vm->renderList(__DIR__ . '/Views/item_list.html');
             break;
         case 'add':
-            echo $vm->renderForm(__DIR__ . '/View/item_form.html');
+            echo $vm->renderForm(__DIR__ . '/Views/item_form.html');
             break;
         case 'edit':
             $id = $_GET['id'] ?? '';
-            echo $vm->renderForm(__DIR__ . '/View/item_form.html', $id);
+            echo $vm->renderForm(__DIR__ . '/Views/item_form.html', $id);
             break;
         case 'save':
             $id = trim((string) ($_POST['id'] ?? ''));
@@ -108,14 +108,14 @@ if ($entity === 'player') {
 
     switch ($action) {
         case 'list':
-            echo $vm->renderList(__DIR__ . '/View/karakter_list.html');
+            echo $vm->renderList(__DIR__ . '/Views/karakter_list.html');
             break;
         case 'add':
-            echo $vm->renderForm(__DIR__ . '/View/karakter_form.html');
+            echo $vm->renderForm(__DIR__ . '/Views/karakter_form.html');
             break;
         case 'edit':
             $id = $_GET['id'] ?? '';
-            echo $vm->renderForm(__DIR__ . '/View/karakter_form.html', $id);
+            echo $vm->renderForm(__DIR__ . '/Views/karakter_form.html', $id);
             break;
         case 'save':
             $id = trim((string) ($_POST['id'] ?? ''));
@@ -146,14 +146,14 @@ if ($entity === 'player') {
 
     switch ($action) {
         case 'list':
-            echo $vm->renderList(__DIR__ . '/View/inventaris_list.html');
+            echo $vm->renderList(__DIR__ . '/Views/inventaris_list.html');
             break;
         case 'add':
-            echo $vm->renderForm(__DIR__ . '/View/inventaris_form.html');
+            echo $vm->renderForm(__DIR__ . '/Views/inventaris_form.html');
             break;
         case 'edit':
             $id = $_GET['id'] ?? '';
-            echo $vm->renderForm(__DIR__ . '/View/inventaris_form.html', $id);
+            echo $vm->renderForm(__DIR__ . '/Views/inventaris_form.html', $id);
             break;
         case 'save':
             $id = trim((string) ($_POST['id'] ?? ''));
@@ -182,14 +182,14 @@ if ($entity === 'player') {
 
     switch ($action) {
         case 'list':
-            echo $vm->renderList(__DIR__ . '/View/inventarisItem_list.html');
+            echo $vm->renderList(__DIR__ . '/Views/inventarisItem_list.html');
             break;
         case 'add':
-            echo $vm->renderForm(__DIR__ . '/View/inventarisItem_form.html');
+            echo $vm->renderForm(__DIR__ . '/Views/inventarisItem_form.html');
             break;
         case 'edit':
             $id = $_GET['id'] ?? '';
-            echo $vm->renderForm(__DIR__ . '/View/inventarisItem_form.html', $id);
+            echo $vm->renderForm(__DIR__ . '/Views/inventarisItem_form.html', $id);
             break;
         case 'save':
             $idInventaris = trim((string) ($_POST['id_inventaris'] ?? ''));
