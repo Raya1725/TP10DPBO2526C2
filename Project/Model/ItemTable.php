@@ -43,7 +43,7 @@ class ItemTable
 
     public function delete(string $id): bool
     {
-        $stmt = $this->db->prepare("DELETE item WHERE id = :id");
+        $stmt = $this->db->prepare("DELETE FROM item WHERE id = :id");
         return $stmt->execute([
             ':id' => $id,
         ]);

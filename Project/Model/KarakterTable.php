@@ -33,7 +33,7 @@ class KarakterTable
 
     public function update(string $id, string $nama_karakter, int $kapasitas): bool
     {
-        $stmt = $this->db->prepare("UPDATE FROM karakter SET nama_karakter = :nama_karakter, kapasitas = :kapasitas WHERE id = :id");
+        $stmt = $this->db->prepare("UPDATE karakter SET nama_karakter = :nama_karakter, kapasitas = :kapasitas WHERE id = :id");
         return $stmt->execute([
             ':nama_karakter' => $nama_karakter,
             ':kapasitas' => $kapasitas,

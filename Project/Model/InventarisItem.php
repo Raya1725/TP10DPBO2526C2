@@ -10,6 +10,7 @@ class InventarisItem
 {
     private const MAX_VARCHAR_LENGTH = 100;
 
+    private string $id;
     private string $id_inventaris;
     private string $id_item;
 
@@ -23,8 +24,9 @@ class InventarisItem
      * @param string $id_item       Foreign key referencing `item.id` (max 100 chars).
      * @throws \InvalidArgumentException If any required field is empty or exceeds 100 characters.
      */
-    public function __construct(string $id_inventaris, string $id_item)
+    public function __construct(string $id, string $id_inventaris, string $id_item)
     {
+        $this->setId($id);
         $this->setIdInventaris($id_inventaris);
         $this->setIdItem($id_item);
     }
@@ -53,6 +55,11 @@ class InventarisItem
     public function getIdItem(): string
     {
         return $this->id_item;
+    }
+
+    public function getId()
+    {
+        return $this->id;
     }
 
     /**
@@ -85,6 +92,12 @@ class InventarisItem
     {
         $this->validateVarchar($id_item, 'id_item');
         $this->id_item = $id_item;
+    }
+
+    public function setId(string $id): void
+    {
+        $this->validateVarchar($id, 'id');
+        $this->id = $id;
     }
 
     /**
