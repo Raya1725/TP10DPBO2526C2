@@ -2,7 +2,7 @@
 
 class PlayerViewModel
 {
-    public function __construct(private PlayerTable $model)
+    public function __construct(private PlayerTable $model, private KarakterTable $karakterModel)
     {
     }
     public function renderList(string $viewPath): string
@@ -36,6 +36,7 @@ class PlayerViewModel
     public function renderForm(string $viewPath, ?string $id = null): string
     {
         $player = $id !== null ? $this->model->getById($id) : null;
+        $karakter = $this->karakterModel->getAll();
         $isEdit = $player !== null;
 
         $formTitle = $isEdit ? 'Edit player' : 'Tambah player';
@@ -45,13 +46,20 @@ class PlayerViewModel
         $namaPlayer = $isEdit ? $this->escape((string) $player['nama_player']) : '';
         $idKarakter = $isEdit ? $this->escape((string) $player['id_karakter']) : '';
         $idNew = $isEdit ? $this->escape((string) $player['id']) : '';
+        $opsiKarakter = '<option value="">Pilih Karakter</option>';
+        foreach ($karakter as $k) {
+            $optionId = $this->escape((string) $k['id']);
+            $optionNama = $this->escape((string) $k['nama_karakter']);
+            $selected = $optionId === $idKarakter ? 'selected' : '';
+            $opsiKarakter .= '<option value=' . "$optionId" . $selected . '>' . "$optionNama" . '</option>';
+        }
 
         return $this->renderView($viewPath, $formTitle, [
             '{{form_title}}' => $this->escape($formTitle),
             '{{form_action}}' => $this->escape($formAction),
             '{{nama_player}}' => $namaPlayer,
-            '{{id_karakter}}' => $idKarakter,
             '{{id}}' => $idNew,
+            '{{opsi_karakter}}' => $opsiKarakter,
         ]);
     }
 

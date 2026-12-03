@@ -28,7 +28,8 @@ $action = $_GET['action'] ?? 'list';
 
 if ($entity === 'player') {
     $model = new PlayerTable($pdo);
-    $vm = new PlayerViewModel($model);
+    $modelKarakter = new KarakterTable($pdo);
+    $vm = new PlayerViewModel($model, $modelKarakter);
 
     switch ($action) {
         case 'list':
