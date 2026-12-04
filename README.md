@@ -4,6 +4,9 @@ Aplikasi web **manajemen inventaris game RPG** dengan arsitektur **MVVM (PHP Nat
 
 Pengguna dapat mengelola data **player**, **karakter**, **item**, **inventaris**, dan **isi inventaris** (item apa saja yang dibawa sebuah inventaris) lewat antarmuka web bertema RPG.
 
+# janji
+Saya Renaldy Heryana dengan NIM 2509867 mengerjakan TP10 dalam mata kuliah Desain dan Pemrograman Berorientasi Objek untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah dispesifikasikan. Aamiin.
+
 ## Daftar Isi
 
 - [Teknologi](#teknologi)
@@ -225,7 +228,9 @@ Contoh: `index.php?entity=karakter&action=edit&id=K001`
 
 ## Dokumentasi
 
-Video demo program: [Dokumentasi/Dokumentasi.webm](Dokumentasi/Dokumentasi.webm)
+Video demo program: 
+
+https://github.com/user-attachments/assets/e84463f3-44cb-4e79-8784-e26428546645
 
 ## Author
 
