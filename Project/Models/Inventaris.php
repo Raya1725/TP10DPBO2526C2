@@ -12,6 +12,7 @@ class Inventaris
 
     private string $id;
     private string $id_player;
+    private string $nama_inventaris;
 
     /**
      * Initializes an Inventaris instance and enforces database schema constraints.
@@ -23,10 +24,11 @@ class Inventaris
      * @param string $id_player Unique foreign key referencing `player.id` (max 100 chars).
      * @throws \InvalidArgumentException If any required field is empty or exceeds 100 characters.
      */
-    public function __construct(string $id, string $id_player)
+    public function __construct(string $id, string $id_player, string $nama_inventaris)
     {
         $this->setId($id);
         $this->setIdPlayer($id_player);
+        $this->setNamaInventaris($nama_inventaris);
     }
 
     /**
@@ -53,6 +55,11 @@ class Inventaris
     public function getIdPlayer(): string
     {
         return $this->id_player;
+    }
+
+    public function getNamaInventaris()
+    {
+        return $this->nama_inventaris;
     }
 
     /**
@@ -85,6 +92,12 @@ class Inventaris
     {
         $this->validateVarchar($id_player, 'id_player');
         $this->id_player = $id_player;
+    }
+
+    public function setNamaInventaris(string $nama_inventaris): void
+    {
+        $this->validateVarchar($nama_inventaris, 'nama_inventaris');
+        $this->nama_inventaris = $nama_inventaris;
     }
 
     /**

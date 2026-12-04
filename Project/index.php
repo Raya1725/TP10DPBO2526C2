@@ -143,7 +143,8 @@ if ($entity === 'player') {
     }
 } elseif ($entity === 'inventaris') {
     $model = new InventarisTable($pdo);
-    $vm = new InventarisViewModel($model);
+    $playerModel = new PlayerTable($pdo);
+    $vm = new InventarisViewModel($model, $playerModel);
 
     switch ($action) {
         case 'list':
@@ -159,13 +160,15 @@ if ($entity === 'player') {
         case 'save':
             $id = trim((string) ($_POST['id'] ?? ''));
             $idPlayer = trim((string) ($_POST['id_player'] ?? ''));
-            $vm->addInventaris($id, $idPlayer);
+            $nama_inventaris = trim((string) ($_POST['nama_inventaris'] ?? ''));
+            $vm->addInventaris($id, $idPlayer, $nama_inventaris);
             header('Location: index.php?entity=inventaris&action=list');
             exit;
         case 'update':
             $id = trim((string) ($_GET['id'] ?? ''));
             $idPlayer = trim((string) ($_POST['id_player'] ?? ''));
-            $vm->updateInventaris($id, $idPlayer);
+            $nama_inventaris = trim((string) ($_POST['nama_inventaris'] ?? ''));
+            $vm->updateInventaris($id, $idPlayer, $nama_inventaris);
             header('Location: index.php?entity=inventaris&action=list');
             exit;
         case 'delete':
@@ -179,7 +182,9 @@ if ($entity === 'player') {
     }
 } elseif ($entity === 'inventaris_item') {
     $model = new InventarisItemTable($pdo);
-    $vm = new InventarisItemViewModel($model);
+    $inventarisModel = new InventarisTable($pdo);
+    $itemModel = new ItemTable($pdo);
+    $vm = new InventarisItemViewModel($model, $inventarisModel, $itemModel);
 
     switch ($action) {
         case 'list':

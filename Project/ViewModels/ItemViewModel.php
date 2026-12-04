@@ -46,6 +46,7 @@ class ItemViewModel
         $namaItem = $isEdit ? $this->escape((string) $item['nama_item']) : '';
         $deskripsi = $isEdit ? $this->escape((string) $item['deskripsi']) : '';
         $idNew = $isEdit ? $this->escape((string) $item['id']) : '';
+        $idhiden = $isEdit ? $this->escape((string) "hidden") : '';
 
         return $this->renderView($viewPath, $formTitle, [
             '{{form_title}}' => $this->escape($formTitle),
@@ -53,6 +54,7 @@ class ItemViewModel
             '{{nama_item}}' => $namaItem,
             '{{deskripsi}}' => $deskripsi,
             '{{id}}' => $idNew,
+            '{{id_hidden}}' => $idhiden,
         ]);
     }
 

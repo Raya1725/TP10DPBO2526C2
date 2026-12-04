@@ -45,6 +45,7 @@ class KarakterViewModel
         $namaKarakter = $isEdit ? $this->escape((string) $karakter['nama_karakter']) : '';
         $kapasitasInventori = $isEdit ? $this->escape((string) $karakter['kapasitas_inventori']) : '';
         $idNew = $isEdit ? $this->escape((string) $karakter['id']) : '';
+        $idhiden = $isEdit ? $this->escape((string) "hidden") : '';
 
         return $this->renderView($viewPath, $formTitle, [
             '{{form_title}}' => $this->escape($formTitle),
@@ -52,6 +53,7 @@ class KarakterViewModel
             '{{nama_karakter}}' => $namaKarakter,
             '{{kapasitas_inventori}}' => $kapasitasInventori,
             '{{id}}' => $idNew,
+            '{{id_hidden}}' => $idhiden,
         ]);
     }
 

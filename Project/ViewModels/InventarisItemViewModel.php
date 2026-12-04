@@ -3,7 +3,7 @@
 class InventarisItemViewModel
 {
 
-    public function __construct(private inventarisItemTable $model)
+    public function __construct(private inventarisItemTable $model, private InventarisTable $inventarisModel, private ItemTable $itemModel)
     {
     }
     public function renderList(string $viewPath): string
@@ -38,6 +38,8 @@ class InventarisItemViewModel
     {
         $inventaris_item = $id !== null ? $this->model->getById($id) : null;
         $isEdit = $inventaris_item !== null;
+        $inventaris = $this->inventarisModel->getAll();
+        $item = $this->itemModel->getAll();
 
         $formTitle = $isEdit ? 'Edit inventaris_item' : 'Tambah inventaris_item';
         $formAction = $isEdit
@@ -45,12 +47,29 @@ class InventarisItemViewModel
             : 'index.php?entity=inventaris_item&action=save';
         $id_inventaris = $isEdit ? $this->escape((string) $inventaris_item['id_inventaris']) : '';
         $id_item = $isEdit ? $this->escape((string) $inventaris_item['id_item']) : '';
+        $opsiItem = '<option value="">Pilih Item</option>';
+        $opsiInventaris = '<option value="">Pilih Inventaris</option>';
+        foreach ($inventaris as $i) {
+            $optionId = $this->escape((string) $i['id']);
+            $optionNama = $this->escape((string) $i['nama_inventaris']);
+            $selected = $optionId === $id_inventaris ? 'selected' : '';
+            $opsiInventaris .= '<option value="' . $optionId . '" ' . $selected . '>' . $optionNama . '</option>';
+        }
+
+        foreach ($item as $i) {
+            $optionId = $this->escape((string) $i['id']);
+            $optionNama = $this->escape((string) $i['nama_item']);
+            $selected = $optionId === $id_item ? 'selected' : '';
+            $opsiItem .= '<option value="' . $optionId . '" ' . $selected . '>' . $optionNama . '</option>';
+        }
 
         return $this->renderView($viewPath, $formTitle, [
             '{{form_title}}' => $this->escape($formTitle),
             '{{form_action}}' => $this->escape($formAction),
             '{{id_inventaris}}' => $id_inventaris,
             '{{id_item}}' => $id_item,
+            '{{opsi_inventaris}}' => $opsiInventaris,
+            '{{opsi_item}}' => $opsiItem,
         ]);
     }
 

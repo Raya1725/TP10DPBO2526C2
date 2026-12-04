@@ -16,7 +16,7 @@ class ItemTable
     public function getById(string $id): ?array
     {
         $stmt = $this->db->prepare("SELECT * FROM item WHERE id = :id");
-        $stmt->execute([':id'->$id]);
+        $stmt->execute([':id' => $id]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
         return $row !== false ? $row : null;
     }

@@ -1,12 +1,16 @@
 <h2>{{form_title}}</h2>
 <form action="{{form_action}}" method="POST">
-    <div>
+    <div {{id_hidden}}>
         <label for="id">Id:</label>
         <input id="id" type="text" name="id" value="{{id}}" required>
     </div>
     <div>
+        <label for="nama_inventaris">Nama Inventaris:</label>
+        <input id="nama_inventaris" type="text" name="nama_inventaris" value="{{nama_inventaris}}" required>
+    </div>
+    <div>
         <label for="id_player">id Player:</label>
-        <input id="id_player" type="text" name="id_player" value="{{id_player}}" required>
+        <select id="id_player" name="id_player" required>{{opsi_player}}</select>
     </div>
     <button type="submit">Simpan</button>
 </form>

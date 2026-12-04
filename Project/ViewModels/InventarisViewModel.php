@@ -3,7 +3,7 @@
 class inventarisViewModel
 {
 
-    public function __construct(private inventarisTable $model)
+    public function __construct(private inventarisTable $model, private PlayerTable $playerModel)
     {
     }
     public function renderList(string $viewPath): string
@@ -13,9 +13,11 @@ class inventarisViewModel
 
         foreach ($inventaris as $elemen) {
             $id = $this->escape((string) $elemen['id']);
+            $nama_inventaris = $this->escape((string) $elemen['nama_inventaris']);
             $id_player = $this->escape((string) $elemen['id_player']);
 
             $rowsHtml .= "<tr>
+                <td>{$nama_inventaris}</td>
                 <td>{$id_player}</td>
                 <td>
                     <a class=\"action-link action-edit\" href=\"index.php?entity=inventaris&action=edit&id={$id}\">edit</a>
@@ -35,6 +37,7 @@ class inventarisViewModel
     public function renderForm(string $viewPath, ?string $id = null): string
     {
         $inventaris = $id !== null ? $this->model->getById($id) : null;
+        $player = $this->playerModel->getAll();
         $isEdit = $inventaris !== null;
 
         $formTitle = $isEdit ? 'Edit inventaris' : 'Tambah inventaris';
@@ -42,24 +45,36 @@ class inventarisViewModel
             ? 'index.php?entity=inventaris&action=update&id=' . $inventaris['id']
             : 'index.php?entity=inventaris&action=save';
         $id_player = $isEdit ? $this->escape((string) $inventaris['id_player']) : '';
+        $nama_inventaris = $isEdit ? $this->escape((string) $inventaris['nama_inventaris']) : '';
         $idNew = $isEdit ? $this->escape((string) $inventaris['id']) : '';
+        $opsiPlayer = '<option value="">Pilih Player</option>';
+        $idhiden = $isEdit ? $this->escape((string) "hidden") : '';
+        foreach ($player as $p) {
+            $optionId = $this->escape((string) $p['id']);
+            $optionNama = $this->escape((string) $p['nama_player']);
+            $selected = $optionId === $id_player ? 'selected' : '';
+            $opsiPlayer .= '<option value="' . $optionId . '" ' . $selected . '>' . $optionNama . '</option>';
+        }
 
         return $this->renderView($viewPath, $formTitle, [
             '{{form_title}}' => $this->escape($formTitle),
             '{{form_action}}' => $this->escape($formAction),
+            '{{nama_inventaris}}' => $nama_inventaris,
             '{{id_player}}' => $id_player,
             '{{id}}' => $idNew,
+            '{{opsi_player}}' => $opsiPlayer,
+            '{{id_hidden}}' => $idhiden,
         ]);
     }
 
-    public function addinventaris(string $id, string $id_player): bool
+    public function addinventaris(string $id, string $id_player, string $nama_inventaris): bool
     {
-        return $this->model->create($id, $id_player);
+        return $this->model->create($id, $id_player, $nama_inventaris);
     }
 
-    public function updateinventaris(string $id, string $id_player): bool
+    public function updateinventaris(string $id, string $id_player, $nama_inventaris): bool
     {
-        return $this->model->update($id, $id_player);
+        return $this->model->update($id, $id_player, $nama_inventaris);
     }
 
     public function deleteinventaris(string $id): bool

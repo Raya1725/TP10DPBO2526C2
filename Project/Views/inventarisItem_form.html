@@ -2,11 +2,11 @@
 <form action="{{form_action}}" method="post">
     <div>
         <label for="id_inventaris">Id Inventaris</label>
-        <input id="id_inventaris" type="text" name="id_inventaris" value="{{id_inventaris}}" required>
+        <select id="id_inventaris" name="id_inventaris" required>{{opsi_inventaris}}</select>
     </div>
     <div>
         <label for="id_item">Id Item</label>
-        <input id="id_item" type="text" name="id_item" value="{{id_item}}" required>
+        <select id="id_item" name="id_item" required>{{opsi_item}}</select>
     </div>
     <button type="submit">simpan</button>
 </form>

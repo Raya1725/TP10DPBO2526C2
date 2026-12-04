@@ -21,20 +21,22 @@ class InventarisTable
         return $row !== false ? $row : null;
     }
 
-    public function create(string $id, string $id_player): bool
+    public function create(string $id, string $id_player, string $nama_inventaris): bool
     {
-        $stmt = $this->db->prepare("INSERT INTO inventaris (id, id_player) VALUES (:id, :id_player)");
+        $stmt = $this->db->prepare("INSERT INTO inventaris (id, id_player, nama_inventaris) VALUES (:id, :id_player, :nama_inventaris)");
         return $stmt->execute([
             ':id' => $id,
-            '$id_player' => $id_player,
+            ':id_player' => $id_player,
+            ':nama_inventaris' => $nama_inventaris,
         ]);
     }
 
-    public function update(string $id, string $id_player): bool
+    public function update(string $id, string $id_player, $nama_inventaris): bool
     {
-        $stmt = $this->db->prepare("UPDATE inventaris SET id_player = :id_player WHERE id = :id");
+        $stmt = $this->db->prepare("UPDATE inventaris SET id_player = :id_player, nama_inventaris = :nama_inventaris WHERE id = :id");
         return $stmt->execute([
             ':id_player' => $id_player,
+            ':nama_inventaris' => $nama_inventaris,
             ':id' => $id,
         ]);
     }

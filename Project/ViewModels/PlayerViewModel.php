@@ -46,12 +46,13 @@ class PlayerViewModel
         $namaPlayer = $isEdit ? $this->escape((string) $player['nama_player']) : '';
         $idKarakter = $isEdit ? $this->escape((string) $player['id_karakter']) : '';
         $idNew = $isEdit ? $this->escape((string) $player['id']) : '';
+        $idhiden = $isEdit ? $this->escape((string) "hidden") : '';
         $opsiKarakter = '<option value="">Pilih Karakter</option>';
         foreach ($karakter as $k) {
             $optionId = $this->escape((string) $k['id']);
             $optionNama = $this->escape((string) $k['nama_karakter']);
             $selected = $optionId === $idKarakter ? 'selected' : '';
-            $opsiKarakter .= '<option value=' . "$optionId" . $selected . '>' . "$optionNama" . '</option>';
+            $opsiKarakter .= '<option value="' . $optionId . '" ' . $selected . '>' . $optionNama . '</option>';
         }
 
         return $this->renderView($viewPath, $formTitle, [
@@ -60,6 +61,7 @@ class PlayerViewModel
             '{{nama_player}}' => $namaPlayer,
             '{{id}}' => $idNew,
             '{{opsi_karakter}}' => $opsiKarakter,
+            '{{id_hidden}}' => $idhiden,
         ]);
     }
 
